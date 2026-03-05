@@ -1,0 +1,170 @@
+:root {
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  line-height: 1.4;
+  color: #1f2328;
+  background: linear-gradient(180deg, #ede4d6 0%, #f7f3ec 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.app-header p {
+  margin: 0.25rem 0 1rem;
+  color: #505861;
+}
+
+.main-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(320px, 760px) minmax(260px, 1fr);
+  align-items: start;
+}
+
+.board-wrapper {
+  border: 2px solid #2a2f36;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%, 760px);
+  aspect-ratio: 1 / 1;
+}
+
+.board-square {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.4rem, 3.2vw, 3rem);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.board-square-light {
+  background: #f0d9b5;
+}
+
+.board-square-dark {
+  background: #b58863;
+}
+
+.board-square-selected {
+  outline: 4px solid #147d64;
+  outline-offset: -4px;
+}
+
+.board-square-target {
+  position: relative;
+}
+
+.board-square-target::after {
+  content: "";
+  width: 22%;
+  height: 22%;
+  border-radius: 999px;
+  background: rgba(20, 125, 100, 0.72);
+  position: absolute;
+}
+
+.piece {
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.3));
+}
+
+.sidebar {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.card {
+  background: #fffdf8;
+  border: 1px solid #d5dbe2;
+  border-radius: 10px;
+  padding: 0.9rem;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.status-line {
+  margin: 0 0 0.75rem;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  border-radius: 7px;
+  border: 1px solid #3f4f63;
+  background: #f6fafb;
+  color: #1e2933;
+  padding: 0.45rem 0.65rem;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button:not(:disabled):hover {
+  background: #e6f1f5;
+}
+
+.move-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.move-list li {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.move-number {
+  font-family: "SF Mono", "Menlo", monospace;
+  min-width: 2.7rem;
+  color: #526070;
+}
+
+.subtle {
+  color: #6f7780;
+}
+
+@media (max-width: 960px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
